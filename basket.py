@@ -7,10 +7,14 @@ def total(prices: list[float]) -> float:
 
 def with_tax(prices: list[float], rate: float) -> float:
     """Return the total with rate percent tax added."""
-    return total(prices) * (1 + rate)
+    return total(prices) * (1 + rate / 100)
 
 
 def remove(prices: list[float], price: float) -> list[float]:
-    """Return a copy of prices without the first item that costs price."""
-    prices.remove(price)
-    return prices
+    """Return a copy with the first matching price removed, if present."""
+    result = prices.copy()
+    try:
+        result.remove(price)
+    except ValueError:
+        pass
+    return result
