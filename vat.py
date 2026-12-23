@@ -1,4 +1,4 @@
-"""Value added tax."""
+"""Tax on a price."""
 
 
 def with_vat(price: float, percent: float) -> float:
