@@ -7,7 +7,7 @@ def discount(total: float, percent: float) -> float:
 
 
 def share(total: float, people: int) -> float:
-    """What each person pays. Nobody at the table means nothing to pay."""
-    if people == 0:
+    """What each person pays. A nonpositive count means nothing to pay."""
+    if people <= 0:
         return 0.0
     return total / people
