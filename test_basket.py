@@ -1,11 +1,18 @@
 import unittest
 
-from basket import total
+from basket import per_item, shipping, total
 
 
 class BasketTest(unittest.TestCase):
     def test_total(self):
         self.assertEqual(total([1.0, 2.5]), 3.5)
+
+    def test_shipping_is_free_at_threshold(self):
+        self.assertEqual(shipping([50.0], 50.0, 5.0), 0.0)
+
+    def test_per_item_splits_fee(self):
+        self.assertEqual(per_item([10.0, 20.0], 6.0), [13.0, 23.0])
+        self.assertEqual(per_item([], 6.0), [])
 
 
 if __name__ == "__main__":
